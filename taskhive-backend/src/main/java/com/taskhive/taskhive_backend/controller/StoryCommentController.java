@@ -96,7 +96,7 @@ public class StoryCommentController {
         comment.setStoryId(storyId);
         comment.setCompanyId(story.getCompany() != null ? story.getCompany().getId() : null);
         comment.setUserId(user.getId());
-        comment.setUserName(user.getName());
+        comment.setUserName(user.getEmail() != null && !user.getEmail().isBlank() ? user.getEmail() : user.getName());
         comment.setContent(content);
 
         if (body.get("parentId") != null) {

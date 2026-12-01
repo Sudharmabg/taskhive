@@ -388,6 +388,7 @@ public class DocumentController {
     @PostMapping("/{id}/comments")
     public ResponseEntity<?> addComment(@PathVariable Long id, @RequestBody Map<String, Object> body) {
         User user = currentUserService.get().orElse(null);
+        if (user == null) return error("You must be signed in to comment");
         Document doc = find(id, user);
         if (doc == null) return error("Document not found");
 
@@ -400,7 +401,7 @@ public class DocumentController {
         comment.setDocumentId(id);
         comment.setCompanyId(doc.getCompanyId());
         comment.setUserId(user.getId());
-        comment.setUserName(user.getName());
+        comment.setUserName(user.getEmail() != null && !user.getEmail().isBlank() ? user.getEmail() : user.getName());
         comment.setContent(content.trim());
         comment.setSelectedText(str(body.get("selectedText")));
         comment.setResolved(false);

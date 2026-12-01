@@ -710,7 +710,7 @@ const DocumentEditorModal = ({ doc, tagSuggestions = [], onClose, onSaved }) => 
                     >
                       <div className="flex items-center justify-between mb-1.5">
                         <span className="font-bold text-[#ffc44d] text-xs">
-                          {c.authorName || 'User'}
+                          {c.userName || c.authorName || 'User'}
                         </span>
                         <span className="text-[10px] text-gray-400">
                           {formatDateTime(c.createdAt)}
@@ -731,7 +731,7 @@ const DocumentEditorModal = ({ doc, tagSuggestions = [], onClose, onSaved }) => 
                           {c.replies.map(r => (
                             <div key={r.id} className="bg-gray-800/80 p-2 rounded border border-gray-700 text-xs">
                               <div className="flex items-center justify-between mb-1">
-                                <span className="font-medium text-amber-300 text-[11px]">{r.authorName}</span>
+                                <span className="font-medium text-amber-300 text-[11px]">{r.userName || r.authorName || 'User'}</span>
                                 <span className="text-[10px] text-gray-400">{formatDateTime(r.createdAt)}</span>
                               </div>
                               <p className="text-gray-200 text-[11px]">{r.content}</p>
